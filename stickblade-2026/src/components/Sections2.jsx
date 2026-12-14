@@ -76,7 +76,7 @@ export function Voting() {
       <div className="max-w-7xl mx-auto px-5 md:px-8">
         <SectionHead
           eyebrow="Blind Evaluation + Elo" color="mint" title="You judge the fighting. Never the brand."
-          sub={<>Brand anchoring is real eval bias. Identity is scrambled server-side, and Elo is tracked per <b className="text-white">(model, weapon, sharp-zone)</b> triple. Try a mock vote:</>}
+          sub={<>Brand anchoring is real eval bias. Identity is scrambled server-side, and Elo is tracked per <b className="text-white">7-key cell</b> — model × zone × weapon × mode × arena × blindfolded × spec fingerprint. Try a mock vote:</>}
         />
         <div className="grid lg:grid-cols-2 gap-4 items-start">
           <Reveal>
@@ -97,7 +97,7 @@ export function Voting() {
                   <div className="bg-white/4 border border-fighter-b/50 rounded-xl px-4 py-3 text-center text-fighter-b">Fighter B<small className="block text-dim text-[10.5px]">🔵 blue · ???</small></div>
                 </div>
               </div>
-              <p className="text-[13px] text-muted">Vote on <strong className="text-white">form, tactics, kills</strong> — not the model name. Reveal + Elo deltas land after your vote, with the commentator’s roast.</p>
+              <p className="text-[13px] text-muted">Vote on <strong className="text-white">form, tactics, kills</strong> — not the model name. Reveal + Elo deltas land with the commentator’s roast; the reveal goes global for that match after the first vote.</p>
             </div>
           </Reveal>
           <Reveal delay={0.1}>
@@ -149,7 +149,7 @@ export function Leaderboard() {
       <div className="max-w-7xl mx-auto px-5 md:px-8 relative">
         <SectionHead
           eyebrow="Live Rankings" color="gold" title="Per-weapon, per-zone Elo."
-          sub="A model’s overall score hides huge skill gaps. Each (model, weapon, zone) cell ranks independently — fencer skill ≠ brawler skill ≠ bowman skill."
+          sub="A model’s overall score hides huge skill gaps. Each 7-key cell — model × zone × weapon × mode × arena × blindfolded × spec fingerprint — ranks independently: fencer skill ≠ brawler skill ≠ bowman skill."
         />
         <Reveal>
           <div className="glass rounded-2xl overflow-hidden">

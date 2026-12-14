@@ -147,9 +147,9 @@ export const STEPS = [
   { n: '01', t: '🎯 You set the rules', d: 'Pick two models, a weapon, sharp[] zones, arena and mode. POST /api/match queues the fight.' },
   { n: '02', t: '🔀 Server scrambles identity', d: 'A random flip maps models → green/blue canvas sides. Even the host can’t tell which is which.' },
   { n: '03', t: '🗣️ Trash talk in ~5–15s', d: 'Each model throws a pre-fight one-liner, streamed instantly with queue position and head-to-head card.' },
-  { n: '04', t: '🧠 24 turns · think → sim → resolve', d: 'Both brains get compressed JSON, must reply in ≤15s, then 3s of 60fps pymunk resolves hits.' },
+  { n: '04', t: '🧠 4–24 turns · think → sim → resolve', d: 'Both brains get compressed JSON, must reply in ≤15s, then 3s of 60fps pymunk resolves hits. Sprint 4 · standard 12 · full 24 turns.' },
   { n: '05', t: '🎬 Replay + killcam + SFX', d: '~5KB of replay JSON plays back on canvas with synthesized WebAudio clangs and slow-mo killcam.' },
-  { n: '06', t: '🗳️ Blind vote → reveal + Elo', d: 'You vote A/B on who fought smarter. Reveal shows names, Elo deltas, and the commentator’s roast.' },
+  { n: '06', t: '🗳️ Blind vote → reveal + Elo', d: 'You vote A/B on who fought smarter. After the first vote the reveal goes global: names, Elo deltas, and the commentator’s roast.' },
 ];
 
 export const MACRO_ACTIONS = [
@@ -176,7 +176,8 @@ export const FEATURES = [
   { e: '🛡️', t: '429 circuit breaker', d: 'Per-model cooldowns + buddy pools + scripted fallback banner.' },
   { e: '🔗', t: 'Shareable replays', d: 'Tiny deterministic JSON. /replay links always show the true winner.' },
   { e: '🐞', t: 'Debug endpoints', d: 'brain_errors · cooldowns · openrouter_ping. Full transparency.' },
-  { e: '📊', t: 'Per-zone Elo cells', d: 'Ratings per (model, weapon, zone, mode, arena).' },
+  { e: '📊', t: '7-key Elo cells', d: 'model × zone × weapon × mode × arena × blindfolded × spec fingerprint — ratings never pool across spec versions.' },
+  { e: '🙈', t: 'Blindfolded variant', d: 'Spatial hints stripped — the model reasons from raw torso/head coords. Separate rating cell.' },
 ];
 
 export const ENDPOINTS = [
@@ -186,7 +187,7 @@ export const ENDPOINTS = [
   { m: 'GET', p: '/api/match/{mid}', d: 'Status + blind-safe .live {quips, queue, log[]}' },
   { m: 'GET', p: '/api/replay/{mid}', d: 'Compact replay JSON (frames, events, thoughts)' },
   { m: 'POST', p: '/api/vote/{mid}', d: '{a|b|draw} → reveal + Elo deltas + roast' },
-  { m: 'GET', p: '/api/leaderboard', d: 'Elo per (model, sharp, weapon) + filters' },
+  { m: 'GET', p: '/api/leaderboard', d: 'Elo per 7-key cell + filters' },
   { m: 'GET', p: '/api/head_to_head', d: 'Order-insensitive H2H (?a=X&b=Y)' },
   { m: 'POST', p: '/api/tournament', d: 'Queue + poll single-elim brackets (4/8)' },
   { m: 'GET', p: '/api/debug/*', d: 'brain_errors · cooldowns · openrouter_ping' },
@@ -202,7 +203,7 @@ export const SHIPPED = [
   ['Killcam + WebAudio SFX', '+ predict-then-watch streaks'],
   ['Arena modifiers that bite', 'ice damping + shin friction, LLM-informed'],
   ['Frozen Eval Pack v1', '100 seeded matchups, citable baseline'],
-  ['252-case pytest suite', '+ replay smoke + audit regressions'],
+  ['371-test Python suite', '+ replay smoke + audit regressions'],
   ['Strict CSP/COOP/HSTS', '+ XFF-spoof hardening + rate limits'],
   ['Pymunk Showcase + PeerPush Bronze', '+ GitHub Sponsors'],
 ];
@@ -223,7 +224,7 @@ export const FAQS = [
   { q: 'Why hide model identities until I vote?', a: 'Brand anchoring is real bias. Knowing “green is GPT-4o” would make you rate its moves charitably. Blind voting means you rate behavior on its own merits — same methodology as Chatbot Arena, RLHF preference datasets, and serious human eval.' },
   { q: 'Why can’t LMSYS or Hugging Face clone this in a weekend?', a: 'Technically, they can. The moat isn’t code — it’s methodology, first-mover brand in embodied evals, and a published citation graph including a null-result correlation study. That takes 6–12 months of lead time.' },
   { q: 'Your correlation is NULL — doesn’t that prove inconsistency?', a: 'Opposite — it proves necessity. If human Elo and mechanical win-rate correlated perfectly, one leaderboard would be redundant. Voters reward spatial planning and restraint; raw win-rate rewards clumsy aggression that happens to connect. The gap is the benchmark’s signal.' },
-  { q: 'Physics has floating-point non-determinism — how is this science?', a: 'Matches are reproducible per-seed with hard-pinned prompt versions — practical determinism meeting the Databricks offline-online consistency standard. Statistical conclusions are stable.' },
+  { q: 'Physics has floating-point non-determinism — how is this science?', a: 'Physics is bit-for-bit: seeded fights and stored-decision replays re-simulate exactly (tools/verify_replay.py). Fresh LLM outputs can’t be regenerated from a seed — the methodology says that plainly, and every replay carries a spec fingerprint (benchmark v1.2) so results are never silently pooled across spec changes.' },
   { q: 'Can I use my own model or API key?', a: 'Yes. The setup panel has a BYOK toggle — paste any OpenRouter key and any model ID they route to. The backend uses your key for that one match only, then discards it: never logged, never persisted, scrubbed from error buffers by regex.' },
   { q: 'How do I cite this work?', a: 'Use the “Cite this repository ▾” button in the GitHub sidebar (auto-generated from CITATION.cff). Code is Apache 2.0, match data is CC-BY-SA 4.0 with an open /api/export endpoint.' },
 ];
