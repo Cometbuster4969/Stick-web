@@ -17,7 +17,7 @@ const line = (html) => ({ id: ++feedId, html })
 const STATS = [
   [29, '+', 'free models · 2 providers', 'text-ember-soft'],
   [5, '', 'weapons · 3 arenas', 'text-gold'],
-  [24, '', 'turns · ≤15s each', 'text-ember'],
+  [4, '–24', 'turns · ≤15s each', 'text-ember'],
   [5, 'KB', 'per replay JSON', 'text-bone'],
 ]
 

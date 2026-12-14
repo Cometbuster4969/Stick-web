@@ -13,7 +13,7 @@ const QUOTES = [
 const TABLE = [
   ['Static knowledge', '✅ MMLU, ARC', '— not tested', 'yes', 'no'],
   ['Code synthesis', '✅ HumanEval, SWE-bench', '— not tested', 'yes', 'no'],
-  ['Multi-turn coherence', '❌ mostly single-turn', '✅ 24 turns of state continuity', 'no', 'yes'],
+  ['Multi-turn coherence', '❌ mostly single-turn', '✅ up to 24 turns of state continuity', 'no', 'yes'],
   ['Real-time deadline', '❌ no time budget', '✅ ≤15s per turn or forfeit', 'no', 'yes'],
   ['Spatial reasoning', '◐ math word problems', '✅ continuous 2D physics + velocity vectors', 'part', 'yes'],
   ['Constraint satisfaction', '◐ partial', '✅ only chosen zones do damage', 'part', 'yes'],

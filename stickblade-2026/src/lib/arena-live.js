@@ -15,8 +15,8 @@ const CACHE_KEY = 'stickblade-live-v1'
 const STATS_EVERY = 15000
 const BOARD_EVERY = 60000
 
-// Real numbers (verified Sep 14 2026) — shown only before first fetch resolves.
-export const FALLBACK = { matches: 657, votes: 152, rate: 0.2314 }
+// Real numbers (verified Dec 14 2026) — shown only before first fetch resolves.
+export const FALLBACK = { matches: 721, votes: 159, rate: 0.2205 }
 
 async function fetchJSON(path, timeoutMs = 12000) {
   const ctrl = new AbortController()

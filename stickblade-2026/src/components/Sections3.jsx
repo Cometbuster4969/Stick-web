@@ -137,12 +137,12 @@ export function Research() {
 // ================= API =================
 const ARCH_BE = [
   ['server.py', 'FastAPI · queues · LIVE_STATE ticker · /api/debug/*'],
-  ['main.py', '24-turn orchestration · arena-aware physics'],
+  ['main.py', '4–24-turn orchestration · arena-aware physics'],
   ['brains.py', 'Mock/GPT/Gemini/OpenRouter · 429 breaker · buddy failover'],
   ['joint_mode.py', 'per-joint flex/extend/relax + bow fire'],
   ['ragdoll.py', 'pymunk fighter · 16 limbs · 10 servo joints'],
   ['combat.py', 'zone classifier · sharp-vs-blunt resolution'],
-  ['storage*.py', 'SQLite · Supabase + atomic apply_elo_vote() RPC'],
+  ['storage*.py', 'SQLite · Supabase + atomic record_match_vote() RPC'],
   ['security.py', 'rate limits · spend caps · spoof-resistant IP'],
 ]
 const ARCH_FE = [
@@ -181,7 +181,7 @@ export function ApiDocs() {
                 text: `#${i + 1} ${r.name} · ${r.elo} · ${r.w}W/${r.l}L${r.provisional ? ' · provisional' : ''}`,
                 color: i === 0 ? 'code-num' : 'text-muted',
               })),
-              { text: '// Elo per (model, sharp, weapon) · refreshes 60s', color: 'code-com' },
+              { text: '// Elo per 7-key cell · refreshes 60s', color: 'code-com' },
             ]
           : [
               { text: '// board syncing… cached rows land here when the backend answers', color: 'code-com' },
@@ -220,7 +220,7 @@ export function ApiDocs() {
           </Reveal>
           <Reveal delay={0.08}>
             <div className="glass rounded-2xl p-6 h-full">
-              <h3 className="font-mono text-sm text-ember mb-4">◈ stickblade-web/ — Next.js 15 frontend</h3>
+                <h3 className="font-mono text-sm text-ember mb-4">◈ stickblade-web/ — Next.js 16 frontend</h3>
               <ul className="font-mono text-[12.5px] flex flex-col gap-2.5">
                 {ARCH_FE.map(([f, d]) => (
                   <li key={f}><b className="text-white">{f}</b> <span className="text-dim">{d}</span></li>
@@ -310,7 +310,7 @@ export function Team() {
       <div className="max-w-7xl mx-auto px-5 md:px-8">
         <SectionHead
           eyebrow="Team & Transparency" color="cyan" title="Solo-built. Radically honest numbers."
-          sub={<>567 lifetime matches · 121 human votes · 25% vote-through · <b className="text-white">₹0 revenue</b>. Cross-benchmark correlation reports NULL under converged limits — published, not hidden.</>}
+          sub={<>721 lifetime matches · 159 human votes · 22% vote-through · <b className="text-white">₹0 revenue</b>. Cross-benchmark correlation reports NULL under converged limits — published, not hidden.</>}
         />
         <div className="grid md:grid-cols-2 gap-3.5">
           <Reveal>
